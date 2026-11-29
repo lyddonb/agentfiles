@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "goal": "Make an agent's push to a repo's default branch impossible without Beau's say-so: let a profile set bstack's new push-gate hook to enforce, and set it for Beau.",
+  "changed": [
+    "agentfiles/policy.py accepts `push-gate` as a check id, so `policy.checks.push-gate` no longer fails as an unknown check.",
+    "profiles/beau.yaml sets `checks: {push-gate: enforce}`, which `agentfiles sync` writes to ~/.agents/policy.yaml.",
+    "tests/test_policy.py checks that the mode renders as the plain line bstack's hook reads."
+  ],
+  "claims": [
+    {
+      "claim": "The policy rendered from the base and beau profiles ends with `push-gate: 'enforce'`, and with it bstack's push_gate.py asks before the 2026-11-29 push shape under push.default=tracking and before `git push origin HEAD:main`, and stays quiet on a push to a branch's own name.",
+      "verdict": "VERIFIED",
+      "check": "render_policy over profiles/base.yaml and profiles/beau.yaml, then the hook run on /usr/bin/python3 against a scratch remote and worktree",
+      "commit": "4d0fe38",
+      "record": ".changes/2026-11-29-push-gate-check/e2e.txt",
+      "remaining": "Rendered in a scratch path, not through `agentfiles sync` into ~/.agents/policy.yaml; that happens when Beau syncs after this merges."
+    },
+    {
+      "claim": "The test suite passes with the new check id.",
+      "verdict": "VERIFIED",
+      "check": "python3 -m unittest discover -s tests",
+      "commit": "4d0fe38",
+      "record": ".changes/2026-11-29-push-gate-check/tests.txt",
+      "remaining": "This repo's `test` check on the pull request is the run on CI's Python."
+    }
+  ],
+  "next": [
+    {
+      "item": "Run `agentfiles sync` after this and agent-kit's push-gate PR merge, then `claude plugin marketplace update agent-kit`",
+      "source": "this pull request",
+      "why_now": "Until both land, the hook isn't installed and the policy has no push-gate line, so nothing asks before a push to main.",
+      "impact": "Claude Code sessions ask Beau before any push to a default branch."
+    }
+  ],
+  "release": {
+    "note": "Profiles can set bstack's push-gate check (off, observe or enforce). The beau profile enforces it."
+  }
+}

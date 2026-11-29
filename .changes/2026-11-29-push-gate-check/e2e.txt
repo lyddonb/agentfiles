@@ -1,0 +1,12 @@
+Policy rendered from this branch's base and beau profiles at 4d0fe38, then bstack 0.68.0's push_gate.py (agent-kit fix/push-gate) run on /usr/bin/python3 against a scratch remote and worktree:
+policy tail: ['checks:', "  push-gate: 'enforce'"]
+
+simple (live gitconfig): upstream = none
+  git push -q -u origin docs/r51-simple                   -> quiet
+  git push origin HEAD:main                               -> ask
+  git push -u origin HEAD:refs/heads/docs/r51-simple      -> quiet
+
+tracking (old gitconfig): upstream = origin/main
+  git push -q -u origin docs/r51-tracking                 -> ask
+  git push origin HEAD:main                               -> ask
+  git push -u origin HEAD:refs/heads/docs/r51-tracking    -> quiet
