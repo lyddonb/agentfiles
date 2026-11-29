@@ -36,7 +36,7 @@ DEFAULT_POLICY: dict = {
     "approvers": {},
 }
 
-CHECK_IDS = ("commit-gate", "stop-checks", "spec-drift", "receipts", "test-guard")
+CHECK_IDS = ("commit-gate", "stop-checks", "spec-drift", "receipts", "test-guard", "push-gate")
 CHECK_MODES = ("off", "observe", "enforce")  # weakest first; a missing id is observe
 TIERS = ("tier2", "tier3")
 BUDGET_KEYS = ("usd", "tokens", "wall_clock", "max_parallel_agents")

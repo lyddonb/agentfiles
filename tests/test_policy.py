@@ -102,6 +102,11 @@ class PolicyRenderTest(unittest.TestCase):
         self.assertTrue(text.endswith("checks:\n  commit-gate: 'observe'\n  stop-checks: 'enforce'\n"), text)
         self.assertNotIn("checks:", render_policy(["t"], DEFAULT_POLICY), "no checks key means every check observes")
 
+    def test_the_push_gate_mode_renders_for_bstacks_hook(self):
+        p = merge_policy(DEFAULT_POLICY, parse_policy({"checks": {"push-gate": "enforce"}}, "t"))
+        self.assertTrue(render_policy(["t"], p).endswith("checks:\n  push-gate: 'enforce'\n"),
+                        "bstack's push_gate.py reads its mode from this line")
+
     def test_tricky_values_still_read_back(self):
         p = merge_policy(DEFAULT_POLICY, parse_policy(
             {"gates": ["no", "on", "null"], "security": {"redact_patterns": ["#x", "a: b", "- y", "0x1f"]}}, "t"))

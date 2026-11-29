@@ -1,0 +1,4 @@
+python3 -m unittest discover -s tests at 4d0fe38 (macOS /usr/bin/python3):
+Ran 133 tests in 37.528s
+
+OK
