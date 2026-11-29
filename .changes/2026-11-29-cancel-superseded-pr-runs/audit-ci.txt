@@ -1,0 +1,16 @@
+$ git show origin/main:.github/workflows/ci.yml | audit-ci (before), watched workflow ci
+.github/workflows/ci.yml (ci)
+  triggers: pull_request, push, schedule; pull requests: yes
+  concurrency: none
+  job test: timeout none; concurrency none; matrix none; caching none; steps 9
+  job upstream-updates: timeout none; concurrency none; matrix none; caching none; steps 4
+summary: workflows 1, unreadable 0, jobs 2, jobs without timeout 2, pull request workflows without cancel 1, jobs with matrix 0, jobs with caching 0, path filters 0
+
+$ quality.py audit-ci . (after, commit b6de63d)
+audit-ci: 1 workflows, 0 unreadable
+.github/workflows/ci.yml (ci)
+  triggers: pull_request, push, schedule; pull requests: yes
+  concurrency: cancel-in-progress pull_requests_only (${{ github.event_name == 'pull_request' }})
+  job test: timeout none; concurrency none; matrix none; caching none; steps 9
+  job upstream-updates: timeout none; concurrency none; matrix none; caching none; steps 4
+summary: workflows 1, unreadable 0, jobs 2, jobs without timeout 2, pull request workflows without cancel 0, jobs with matrix 0, jobs with caching 0, path filters 0
