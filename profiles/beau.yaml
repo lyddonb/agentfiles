@@ -7,7 +7,7 @@ extends: [builder, eng-lead, knowledge, video, cfo]
 # Who you are in ledger entries (agent-ledger spec S2).
 policy:
   identity: {human: lyddonb@github}
-  checks: {push-gate: enforce}
+  checks: {push-gate: enforce, stop-checks: enforce}
 
 # `ledger`, pinned to the commit of agent-ledger in agentfiles.lock and run with `python3 -I`.
 commands:
