@@ -1,0 +1,7 @@
+bin/agentfiles status at 34ed8d4, the Policy line:
+Policy: 10 gates (migration, delete-data, public-api, deploy, auth-permissions, new-dependency, secrets, outbound-message, license, spend); budgets: tier2 $50, 8000000 tokens, 8h, 4 agents; tier3 $150, 20000000 tokens, 24h, 6 agents; checks: stop-checks enforce, push-gate enforce
+
+bstack's hooks/checks.py mode() reading the policy file a sync of this profile wrote, from an agent-kit checkout:
+  stop-checks: enforce
+  push-gate: enforce
+  commit-gate: observe
