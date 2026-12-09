@@ -1,0 +1,6 @@
+anthropic-skills: dbd4588 -> e4bb5d9, paths ['.', 'skills/claude-api', 'skills/doc-coauthoring', 'skills/frontend-design', 'skills/internal-comms', 'skills/mcp-builder', 'skills/skill-creator', 'skills/webapp-testing'], new lint findings: 1
+    ca45fc4 skills/mcp-builder/reference/node_mcp_server_v2.md:101: names scripts/smoke.ts, which this skill does not ship
+obsidian: 3ccff53 -> 9c9560a, paths ['.'], new lint findings: 0
+podcast-studio: 54b2524 -> 0a4fea7, paths ['.'], new lint findings: 0
+remotion: 7e541aa -> a3f4098, paths ['skills/remotion-best-practices'], new lint findings: 0
+vercel: 063bee9 -> 5a37a63, paths ['skills/composition-patterns', 'skills/react-best-practices', 'skills/web-design-guidelines', 'skills/writing-guidelines'], new lint findings: 0
