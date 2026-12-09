@@ -17,8 +17,8 @@
       "hash": "sha256:5b3301f21cc460a9dc9a68a1f40d01cc5d9a812540128f4badd558e21574d71d"
     },
     "plugin:anthropic-skills:@document-skills": {
-      "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
-      "hash": "sha256:83b7d80ded3734b0a135631a4723b87be5605a782fbd118563828b6808910c33"
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "hash": "sha256:7771dfa13cba7f7fd4c1dc97e6eb122687befbf44a36120438cb6f19efcf4105"
     },
     "plugin:fast-jev-compaction:@fast-jev-compaction": {
       "commit": "e3f262a7f4d42bd8dd32ced30d26176f7cb545b0",
@@ -49,43 +49,43 @@
       "hash": "sha256:6673153458e8612eea4cdd8e7ec2e009b077ccd146ce587127e0747465c928f3"
     },
     "plugin:obsidian:@obsidian": {
-      "commit": "3ccff5338ea700537839b21900aa5358a0402c98",
-      "hash": "sha256:e04e29eacfbbe3fcc35eed950d2cf145544e731c6cd9206f884753f868dae03f"
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+      "hash": "sha256:5bb2922e645eb2655b662ab77312ad3caa6187492aa34a3877f65d6fe768f29f"
     },
     "plugin:podcast-studio:@podcast-studio": {
-      "commit": "54b252477895fb80708b8e517cde2964c12344f2",
-      "hash": "sha256:417fddf3135dc0ed43e27048e4d69642899fc6166d11abb68a77d31f5eb617bd"
+      "commit": "0a4fea7483ad11938cd4f1bd846ebc7a1d079fe2",
+      "hash": "sha256:4b86a6af4f21feb286e7e036c026c7ed29bac36ad4a13667d6ec545bf9e00dd9"
     },
     "plugin:superpowers:@superpowers": {
       "commit": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
       "hash": "sha256:f52a63b66a086c242645f8b1c5f6b7117a41f2bbcc342065850ca1f06043a53c"
     },
     "skill:anthropic-skills:skills/claude-api": {
-      "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
       "hash": "sha256:56147cc7a8fd4bb4b28df6c8680d1fb430dea846e536c63de3e2a2877120ab01"
     },
     "skill:anthropic-skills:skills/doc-coauthoring": {
-      "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
       "hash": "sha256:3a7276914af222a6178c78a8a085ae0bf75ea2dd98f8361066d73c88fa95c9f4"
     },
     "skill:anthropic-skills:skills/frontend-design": {
-      "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
       "hash": "sha256:957f4e6fbc9fd94b6d43b13c9296c20acd954e0f666c72495c25987fff2360d2"
     },
     "skill:anthropic-skills:skills/internal-comms": {
-      "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
       "hash": "sha256:0704060c6d427fb07e5ad41fd746afdab0b39912153e9235739f13fe367bc02f"
     },
     "skill:anthropic-skills:skills/mcp-builder": {
-      "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
-      "hash": "sha256:ed8fce3dbbb9c1d34105a8ac7226529b0f56217b032133504cf1ea45cde9788e"
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "hash": "sha256:5d4309a57b1bd95625e972ee3028fffaddd7cf68b6e6c8124b225ae948321f6a"
     },
     "skill:anthropic-skills:skills/skill-creator": {
-      "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
       "hash": "sha256:aebca8566c8d05f9b95599c5b09ef60ac2bdfae0182cdaff147751bc1f2943fa"
     },
     "skill:anthropic-skills:skills/webapp-testing": {
-      "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
       "hash": "sha256:c0fba2237077ccd422ef5bcd496b7c94ade83a73a93be8a0997612690355881c"
     },
     "skill:gdp-ts:skills/gdp-ts": {
@@ -105,23 +105,23 @@
       "hash": "sha256:5821d1a87461b4f0392cb9dfc76ebbcceb72ccb398a3fe9678685ee196a5b525"
     },
     "skill:remotion:skills/remotion-best-practices": {
-      "commit": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
-      "hash": "sha256:01dec50628c8d5e83f60507722afc3b05227482e91e02ff878efd23e75589c05"
+      "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+      "hash": "sha256:12b30d8ba73208da432b7aa631d6ca3cdc2574e5a5cdbd99954d1f8a0813fa96"
     },
     "skill:vercel:skills/composition-patterns": {
-      "commit": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "hash": "sha256:c2728236aff18696806cab9b3bd49f542182864ef67d9c8f51b35cb3b2bc1864"
     },
     "skill:vercel:skills/react-best-practices": {
-      "commit": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "hash": "sha256:d559ab35ef79796694ffc40493c88984ba3a7dae549e0d98d7d56a6eb2a18dfb"
     },
     "skill:vercel:skills/web-design-guidelines": {
-      "commit": "063bee94c3f4df8453406c830b0a7df0f2860278",
-      "hash": "sha256:3b54e5a29ad780d937fbec6999da416571267c13a45a4008ef579952cb428286"
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "hash": "sha256:3b3fdfe06b9a8735119cf66e5683ec15c77df80a135f914002ad326f43848e15"
     },
     "skill:vercel:skills/writing-guidelines": {
-      "commit": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "hash": "sha256:17c5b026f1b9cca36dffbab03ecfd1644a15108a588a81654b43db26842545bc"
     }
   },
@@ -139,9 +139,9 @@
       "ref": "main"
     },
     "anthropic-skills": {
-      "commit": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
       "git": "https://github.com/anthropics/skills",
-      "locked_at": "2026-10-10T03:43:17Z",
+      "locked_at": "2026-11-27T19:13:30Z",
       "ref": "main"
     },
     "fast-jev-compaction": {
@@ -163,9 +163,9 @@
       "ref": "main"
     },
     "obsidian": {
-      "commit": "3ccff5338ea700537839b21900aa5358a0402c98",
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
       "git": "https://github.com/kepano/obsidian-skills",
-      "locked_at": "2026-10-10T03:43:19Z",
+      "locked_at": "2026-11-27T19:13:31Z",
       "ref": "main"
     },
     "pi-skills": {
@@ -175,9 +175,9 @@
       "ref": "main"
     },
     "podcast-studio": {
-      "commit": "54b252477895fb80708b8e517cde2964c12344f2",
+      "commit": "0a4fea7483ad11938cd4f1bd846ebc7a1d079fe2",
       "git": "https://github.com/benogren/podcast-studio",
-      "locked_at": "2026-10-10T21:22:37Z",
+      "locked_at": "2026-11-27T19:13:34Z",
       "ref": "main"
     },
     "pstack": {
@@ -187,9 +187,9 @@
       "ref": "main"
     },
     "remotion": {
-      "commit": "7e541aa4d7361dfaca0780a565a47307eb7bdfbb",
+      "commit": "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
       "git": "https://github.com/remotion-dev/skills",
-      "locked_at": "2026-11-15T00:59:29Z",
+      "locked_at": "2026-11-27T19:13:33Z",
       "ref": "main"
     },
     "superpowers": {
@@ -199,9 +199,9 @@
       "ref": "main"
     },
     "vercel": {
-      "commit": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "git": "https://github.com/vercel-labs/agent-skills",
-      "locked_at": "2026-10-10T03:43:18Z",
+      "locked_at": "2026-11-27T19:13:32Z",
       "ref": "main"
     }
   },
