@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "goal": "Record Beau's decision after the observe week (agent-kit H14 step 3): bstack's Stop hook moves from observe to enforce for Beau, so an agent that finishes with a repo's declared stop checks failing is sent back to fix them.",
+  "changed": [
+    "profiles/beau.yaml sets `checks: {push-gate: enforce, stop-checks: enforce}`, which `agentfiles sync` writes to ~/.agents/policy.yaml.",
+    "commit-gate is not named, so it keeps observing."
+  ],
+  "claims": [
+    {
+      "claim": "With this profile, the resolved policy sets stop-checks and push-gate to enforce, and bstack's hook code reads stop-checks as enforce and commit-gate as observe from the policy file a sync wrote.",
+      "verdict": "VERIFIED",
+      "check": "`bin/agentfiles status` in this checkout, then `mode()` from bstack's hooks/checks.py against the synced ~/.agents/policy.yaml",
+      "commit": "34ed8d4",
+      "record": ".changes/2026-12-08-stop-checks-enforce/policy.txt",
+      "remaining": "No Stop hook has sent an agent back yet under enforce: the observe week logged no failing stop check, so the send-back path has not run live."
+    },
+    {
+      "claim": "The test suite passes with the profile change.",
+      "verdict": "VERIFIED",
+      "check": "python3 -m unittest discover -s tests",
+      "commit": "34ed8d4",
+      "record": ".changes/2026-12-08-stop-checks-enforce/tests.txt",
+      "remaining": "This repo's `test` check on the pull request is the run on CI's Python."
+    }
+  ],
+  "next": [
+    {
+      "item": "Decide commit-gate after it counts verification differently and logs every would-block",
+      "source": "agent-kit HUMAN_TASKS.md H14 step 3",
+      "why_now": "The observe week showed the commit gate firing on most commits, many of them record or docs commits or ones that followed a test run, and its log dropped commits whose command spans lines.",
+      "impact": "Until then commit-gate stays in observe and blocks nothing."
+    }
+  ],
+  "release": {
+    "note": "The beau profile enforces bstack's stop-checks: an agent that finishes with a repo's declared stop checks failing is sent back, at most twice."
+  }
+}
