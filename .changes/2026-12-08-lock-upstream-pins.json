@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "goal": "Get the five third-party pin moves that sat uncommitted on the main checkout since 2026-11-27 into a reviewed pull request, so agentfiles.lock on main matches what was reviewed then.",
+  "changed": [
+    "agentfiles.lock moves anthropic-skills to e4bb5d9, obsidian to 9c9560a, podcast-studio to 0a4fea7, remotion to a3f4098 and vercel to 5a37a63, with the item commits and hashes that follow. No profile, source ref or code changes."
+  ],
+  "claims": [
+    {
+      "claim": "The lock is consistent with the profiles and the pinned trees.",
+      "verdict": "VERIFIED",
+      "check": "bin/agentfiles lock --frozen",
+      "commit": "40c4de7",
+      "record": ".changes/2026-12-08-lock-upstream-pins/lock-frozen.txt",
+      "remaining": "None."
+    },
+    {
+      "claim": "The update lint, run from each old pin to each new pin over the paths the profiles use, finds one new line: an example package.json in mcp-builder's node_mcp_server_v2.md names scripts/smoke.ts, which the skill does not ship. The other four sources have none.",
+      "verdict": "VERIFIED",
+      "check": "cli._lint_update per moved source, old lock commit to new lock commit",
+      "commit": "40c4de7",
+      "record": ".changes/2026-12-08-lock-upstream-pins/lint.txt",
+      "remaining": "The lint covers skill text only. Nobody read the upstream diffs in this change; whatever review happened was at the 2026-11-27 update prompt."
+    },
+    {
+      "claim": "The test suite passes with the new lock.",
+      "verdict": "VERIFIED",
+      "check": "make test",
+      "commit": "40c4de7",
+      "record": ".changes/2026-12-08-lock-upstream-pins/tests.txt",
+      "remaining": "This repo's test check on the pull request is the run on CI's Python."
+    }
+  ],
+  "next": [
+    {
+      "item": "Discard the uncommitted agentfiles.lock and profiles/beau.yaml edits on the main checkout once this and pull request 48 merge, then run agentfiles sync",
+      "source": "inferred",
+      "why_now": "The main checkout still carries both edits uncommitted, and pulling main will collide with them.",
+      "impact": "The main checkout pulls cleanly, and the tools on this machine get the newer upstream skills."
+    }
+  ],
+  "release": {
+    "note": "agentfiles now pins newer commits of the anthropic-skills, obsidian, podcast-studio, remotion and vercel sources. Run agentfiles sync to pick them up."
+  }
+}
