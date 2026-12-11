@@ -25,7 +25,8 @@ product issue. Remaining: confirm Codex, OpenCode and pi on real machines still 
 **Why deferred:** The build sandbox only had the Claude Code CLI. Claude Code was tested end to
 end (global, project, prune, uninstall); the other tools' directory conventions come from their
 current docs.
-**Blocked by:** HUMAN_TASKS H4 (Cursor copies done; other tools still need human verification).
+**Blocked by:** HUMAN_TASKS H4 (Cursor copies done; Codex still needs human verification. OpenCode
+and pi were dropped from H4 on 2026-12-10 and stay unverified until Beau uses them).
 
 ## P1
 
