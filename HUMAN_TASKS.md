@@ -8,14 +8,14 @@ the listed work. Do them roughly in order.
 | H1 | Publish agent-kit first (its HUMAN_TASKS H1/H2) | Done |
 | H2 | Create the agentfiles repo and lock `mine` | Done |
 | H3 | Install on your laptop and remove duplicate copies | Done |
-| H4 | Verify Codex, Cursor, OpenCode and pi pick up the skills | Partially done — Cursor install path fixed (see below); still confirm Codex/OpenCode/pi on your machines |
+| H4 | Verify Codex and Cursor pick up the skills | Partially done — Cursor install path fixed (see below); still confirm Codex and Cursor on your machines. OpenCode and pi were dropped 2026-12-10 |
 | H5 | Review the plugins that run code before trusting them | To do |
-| H6 | Merge the MCP snippets into Codex / Cursor / OpenCode | To do |
+| H6 | Merge the MCP snippets into Codex / Cursor / OpenCode | **Skipped** (2026-12-10): dropped, ROADMAP R1 automates it |
 | H7 | Keep employer content in its own repo | Done |
 | H8 | Merge agent-kit's bstack, then re-lock `mine` | Done |
 | H9 | Sync builder and check each tool loads beau-mode | Partially done — Cursor `/beau-mode` path fixed; still paste User Rule + confirm in each tool |
-| H10 | Confirm the model names in `roles:` | To do |
-| H11 | Review the pending pstack changes | To do |
+| H10 | Confirm the model names in `roles:` | **Skipped** (2026-12-10): dropped, a rejected name falls back to the current model |
+| H11 | Review the pending pstack changes | **Done** (2026-12-10): adopt the distillation through agent-kit R14, skip `/ketchup` |
 | H12 | Merge agent-kit's verification and planning branch, then re-lock `mine` | **Done** |
 | H13 | Decide whether the cfo plugin belongs in a profile | **Done** (the `cfo` add-on) |
 | H14 | Decide the always-on kb rule after agent-kit R42 | **Done** (dropped, option A) |
@@ -54,6 +54,9 @@ git commit -am "chore: lock agent-kit" && git push
 4. `agentfiles plan`, read it, then `agentfiles sync`. Restart running agents.
 
 ### H4. Verify the other tools — Partially done (Cursor channel + copies)
+**Narrowed (2026-12-10):** Codex and Cursor only. Beau accepted dropping OpenCode and pi in the
+queue review of that day: neither is installed on the first Mac. They stay in `targets:` and
+stay unverified. Verify one when he starts using it.
 **Why:** Only Claude Code was available where this was built. Field check on a Mac showed
 global sync wrote skills only to `~/.agents/skills`, while Cursor needs
 `~/.cursor/skills` (Customize + Cloud Agents Sync Skills). Symlinks in that root block
@@ -68,7 +71,13 @@ list personal skills yet — that remains a Cursor product gap even with copies.
 Codex/OpenCode/pi still pick up `~/.agents/skills` (ROADMAP R0).
 
 ### H5. Review the plugins that run code
-**Why:** Your judgment call on trust and cost. Three profile entries carry `allow:`:
+**The list today (2026-12-10):** five entries carry `allow:`. `mine:@bstack` (`hooks`, in
+`personas/builder.yaml`; agent-kit's H14 reviewed these), `security-guidance` (`hooks`, in
+`personas/builder.yaml`), `superpowers` (`hooks`, now only in `addons/superpowers.yaml`),
+`fast-jev-compaction` (`hooks`, in `beau.yaml`) and `mine:@research-tools` (`mcp`, in
+`base.yaml`). The notes below were written when there were three.
+
+**Why:** Your judgment call on trust and cost. Three profile entries carried `allow:`:
 - `superpowers` (`hooks`): a SessionStart hook that injects the `using-superpowers` skill, which
   aggressively pushes the agent to use skills. Read `hooks/` in obra/superpowers.
 - `security-guidance` (`hooks`): Python hooks that call a model at turn end and on commit
@@ -77,7 +86,11 @@ Codex/OpenCode/pi still pick up `~/.agents/skills` (ROADMAP R0).
   Without an API key Context7 may rate-limit; check its current terms and add a key if needed.
 Remove an `allow:` (or the entry) if you're not comfortable; you'll still get its skills.
 
-### H6. Merge MCP snippets
+### H6. Merge MCP snippets — Skipped
+**Dropped (2026-12-10):** Beau accepted dropping it in the queue review of that day. ROADMAP R1 will
+merge the snippets without a copy-paste. Until then a tool gets a server only where its own
+config already names it.
+
 **Why:** Automatic merging is ROADMAP R1; until then it's a copy-paste.
 **Steps:** After `sync`, merge `~/.local/share/agentfiles/mcp/codex.toml`, `cursor.json` and
 `opencode.json` into each tool's config (paths in [docs/TARGETS.md](docs/TARGETS.md)).
@@ -111,7 +124,11 @@ Window `/` may not). That is not fixed by copies — product feedback, not agent
    (`claude plugin uninstall superpowers@<marketplace>`); `builder` no longer includes it.
 This is ROADMAP R11.
 
-### H10. Confirm the model names in `roles:`
+### H10. Confirm the model names in `roles:` — Skipped
+**Dropped (2026-12-10):** Beau accepted dropping it in the queue review of that day. Nothing waits
+on it, and bstack's roles rule already covers a wrong id: when a tool rejects a model name, the
+subagent reruns on the current model and the reply says so. Fix `roles:` when a reply reports that.
+
 **Why:** Model availability depends on your subscriptions. The Cursor ids in
 `profiles/personas/builder.yaml` (`claude-opus-5-5-xhigh`, `grok-4.7-xhigh-fast`) are pstack's
 defaults from October 2026, not read from your account.
@@ -119,7 +136,11 @@ defaults from October 2026, not read from your account.
 `builder.yaml`, or override per machine in `local.yaml`. Claude Code's `opus` and `sonnet` are aliases
 and should not need changes.
 
-### H11. Review the pending pstack changes
+### H11. Review the pending pstack changes — Done
+**Answer (2026-12-10):** Beau accepted the recommendation below in the queue review of that day,
+with no separate review by him: agent-kit R14 adopts the distillation when its own trigger is met,
+and `/ketchup` is skipped. The lock moves to the new pstack commit after R14's pull request lands.
+
 **Why:** agentfiles pins pstack at the commit bstack was first adapted from (`ccb5507`). Two upstream
 commits have landed since (head `11713c6`): one distills many skill prompts (including several
 principles, `reflect` and `unslop`) and one adds a `/ketchup` skill. agent-kit's verification and
