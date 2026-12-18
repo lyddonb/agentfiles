@@ -1,0 +1,3 @@
+# Cheap checks bstack's Stop hook runs when an agent finishes after changing this repo. In observe mode a failure is only logged; in enforce mode it is sent back to the agent twice.
+stop: ["python3 -m unittest discover -s tests"]
+timeout_s: 120
