@@ -1,0 +1,7 @@
+quality.py audit-ci, the ci workflow's jobs
+origin/main (cf93300):
+  job test timeout_minutes None
+  job upstream-updates timeout_minutes None
+this change:
+  job test timeout_minutes 5
+  job upstream-updates timeout_minutes 5

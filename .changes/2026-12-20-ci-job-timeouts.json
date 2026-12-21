@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "goal": "Bound a hung job of the ci workflow: set a time limit on both jobs, so a hang ends at the limit and not at GitHub's own six hours (quality books question Q20, answered yes on 2026-12-20).",
+  "changed": [
+    ".github/workflows/ci.yml sets timeout-minutes: 5 on the test job and on the upstream-updates job. No step changes, and no run gets faster."
+  ],
+  "claims": [
+    {
+      "claim": "The quality books' audit-ci reads both jobs of the ci workflow with a timeout of 5 minutes, where main reads none.",
+      "verdict": "VERIFIED",
+      "check": "quality.py audit-ci on main's copy of the file and on this change",
+      "commit": "d169de8",
+      "record": ".changes/2026-12-20-ci-job-timeouts/audit-ci.txt",
+      "remaining": "audit-ci reads the file; it does not run GitHub."
+    },
+    {
+      "claim": "A job that hangs is stopped at 5 minutes.",
+      "verdict": "UNCHECKED",
+      "check": "",
+      "commit": "",
+      "record": "",
+      "remaining": "Nothing ran it: it needs a job that hangs. The pull request's own ci run shows only that a normal run finishes well inside the limit."
+    }
+  ],
+  "next": [
+    {
+      "item": "Compare lifecycle.job_ms.p95 and red_runs for agentfiles in the weekly quality briefs before and after this merges",
+      "source": "quality books question Q20",
+      "why_now": "The briefs of 2026-12-13 and 2026-12-20 have lifecycle.job_ms.p95 36000 ms and 24000 ms for agentfiles, pooled over both jobs; a red run that ends at the limit would be a hang, or a sign the limit is too tight.",
+      "impact": "Shows the limit never cuts a healthy run. The limit bounds a hang and is never raised to get a slow run through."
+    }
+  ],
+  "release": {
+    "note": "Each job of the ci workflow now stops after 5 minutes, so a hung job no longer runs until GitHub's own limit."
+  }
+}
