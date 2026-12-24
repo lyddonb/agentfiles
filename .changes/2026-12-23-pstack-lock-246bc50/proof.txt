@@ -1,0 +1,24 @@
+On 64aab66, from the repo root.
+
+$ bin/agentfiles lock --frozen
+agentfiles.lock unchanged: 13 sources, 31 items
+
+$ bin/agentfiles update pstack </dev/null   (first lines)
+Accept pstack @ 200f83121db3? -> no (not a terminal; pass --yes to accept)
+==> pstack: 246bc508c139 -> 200f83121db3 (main)
+  commits (limited to pstack):
+    aa9d1dfe feat(pstack): add /no-prose skill, eval playbook controls, and /reframe recipe (#1422)
+    eb55343a docs(pstack): tighten statechart skill prose (#1389)
+    4d5593ed feat(pstack): add Lean 4 proof compilation to /statechart (#1366)
+    9e278fe4 feat(pstack): have /reframe list the problems a vague description could be (#1326)
+    2dd5c0cc feat(pstack): add /reframe to learn the expert words for what you're building (#1324)
+    0b46ec39 fix(pstack): run /statechart on native Windows and read TLC's \r\n line ends (#1292)
+    dd24b670 chore(pstack): run the Gemini panel seat at gemini-4-neon-xhigh (#1284)
+    e58dd043 chore(pstack): route the Gemini seat to Gemini 4 Neon (#1283)
+    2f87c854 feat(pstack): shorter skill texts, worker.md, and Opus-first routing capped at xhigh (#1249)
+    bf0c7cd8 feat(pstack): new default models, one-file why and how, statechart fixes, sharpen and reflect text (#1236)
+
+$ python3 -m unittest discover -s tests
+Ran 133 tests in 31.173s
+
+OK

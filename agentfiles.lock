@@ -181,9 +181,9 @@
       "ref": "main"
     },
     "pstack": {
-      "commit": "ccb5507cec1546dc88135c1139c811e6c59115ba",
+      "commit": "246bc508c139c5e036dfafea8978d31a7433279f",
       "git": "https://github.com/cursor/plugins",
-      "locked_at": "2026-10-11T19:15:15Z",
+      "locked_at": "2026-12-24T01:57:49Z",
       "ref": "main"
     },
     "remotion": {

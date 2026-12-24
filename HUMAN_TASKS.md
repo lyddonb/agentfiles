@@ -141,6 +141,11 @@ and should not need changes.
 with no separate review by him: agent-kit R14 adopts the distillation when its own trigger is met,
 and `/ketchup` is skipped. The lock moves to the new pstack commit after R14's pull request lands.
 
+**Lock moved (2026-12-23):** to `246bc50`, the last upstream commit agent-kit's `docs/UPSTREAM.md`
+records as reviewed, not to upstream's head. R14 merged as agent-kit pull request 228, and its pull
+request 229 records the review of the four other files the distillation touched. `agentfiles update
+pstack` now lists the ten later commits under `pstack/`, which nobody has reviewed as a whole.
+
 **Why:** agentfiles pins pstack at the commit bstack was first adapted from (`ccb5507`). Two upstream
 commits have landed since (head `11713c6`): one distills many skill prompts (including several
 principles, `reflect` and `unslop`) and one adds a `/ketchup` skill. agent-kit's verification and
