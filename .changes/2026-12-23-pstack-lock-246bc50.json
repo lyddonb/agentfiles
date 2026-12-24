@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "goal": "Move agentfiles' lock for pstack past the upstream commits agent-kit has already reviewed (HUMAN_TASKS H11), so an upstream review starts at what is still undecided.",
+  "changed": [
+    "agentfiles.lock pins pstack at 246bc50, up from ccb5507. That is the last commit agent-kit's docs/UPSTREAM.md records as reviewed, not upstream's head.",
+    "HUMAN_TASKS H11 says when the lock moved, to which commit, and that ten later commits are unreviewed."
+  ],
+  "claims": [
+    {
+      "claim": "The lock is complete and consistent with the profiles, and the tests pass.",
+      "verdict": "VERIFIED",
+      "check": "bin/agentfiles lock --frozen and python3 -m unittest discover -s tests, run locally",
+      "commit": "64aab66",
+      "record": ".changes/2026-12-23-pstack-lock-246bc50/proof.txt",
+      "remaining": "Run on one Mac."
+    },
+    {
+      "claim": "agentfiles update pstack now starts at 246bc50 and lists only the ten commits under pstack/ after it.",
+      "verdict": "VERIFIED",
+      "check": "bin/agentfiles update pstack with no terminal, so it lists the changes and accepts nothing; the lock was byte-identical afterward",
+      "commit": "64aab66",
+      "record": ".changes/2026-12-23-pstack-lock-246bc50/proof.txt",
+      "remaining": "The list is of upstream's head on the day it ran."
+    },
+    {
+      "claim": "Nothing a sync installs changes.",
+      "verdict": "UNCHECKED",
+      "check": "",
+      "commit": "",
+      "record": "",
+      "remaining": "Inferred from sources.yaml, which says no profile installs pstack, and from lock --frozen reporting the same 31 items. No sync was run."
+    }
+  ],
+  "next": [
+    {
+      "item": "Review the ten upstream commits after 246bc50 with agentfiles update pstack --diff, per agent-kit's docs/UPSTREAM.md.",
+      "source": "inferred",
+      "why_now": "Not urgent. They include shorter skill texts for unslop, technical-writing and why, and new skills (/reframe, /no-prose) nobody has decided on.",
+      "impact": "bstack stays on older wording for those skills until someone decides adopt, adapt or skip."
+    }
+  ],
+  "release": {"none": "No profile installs pstack, so no sync changes. Only where an upstream review starts moves."}
+}
